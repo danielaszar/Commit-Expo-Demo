@@ -136,10 +136,11 @@ const WAITLIST_URL = "https://form.typeform.com/to/NHy8tqxy";
 
   /* ─── geometry ──────────────────────────────────────────────────────── */
   const PHONE_H = 876, PHONE_W = 417;
-  const PHOTO = { w: 1374, h: 1145 };    // hero photo, in its own pixels
-  const R0 = 330 / PHONE_H;              // the phone in the photo is ~330px tall
-  const PC = { x: 951, y: 344 };         // ...and centred here
-  const TILT = 5.3;                      // ...and leans this many degrees clockwise
+  const PHOTO = { w: 1440, h: 1236 };    // hero photo, in its own pixels
+  const R0 = 261 / PHONE_H;              // the phone in the photo is ~261px tall
+  const RX0 = 116 / PHONE_W;             // ...and ~116px wide (seen slightly side-on)
+  const PC = { x: 1005, y: 358 };        // ...and centred here
+  const TILT = 1.7;                      // ...and leans this many degrees clockwise
   let G = {};
 
   function layout() {
@@ -148,13 +149,16 @@ const WAITLIST_URL = "https://form.typeform.com/to/NHy8tqxy";
     let s0, p0, hF, p1;
     if (mobile) {
       s0 = (vh * 0.72) / PHOTO.h;
-      const left = vw / 2 - 820 * s0, top = vh - PHOTO.h * s0;
+      const left = vw / 2 - 862 * s0, top = vh - PHOTO.h * s0;
       p0 = { x: left + PC.x * s0, y: top + PC.y * s0 };
       hF = Math.min(vh * 0.6, (vw * 0.82) / (PHONE_W / PHONE_H));
       p1 = { x: vw / 2, y: 64 + hF / 2 };
     } else {
       s0 = Math.max(vh / PHOTO.h, (vw * 0.62) / PHOTO.w);
-      const left = vw * 0.6 - (PHOTO.w / 2) * s0, top = (vh - PHOTO.h * s0) / 2;
+      let left = vw * 0.6 - (PHOTO.w / 2) * s0;
+      const top = (vh - PHOTO.h * s0) / 2;
+      // on tall, narrow windows keep the phone fully inside the right edge
+      left -= Math.max(0, left + (PC.x + 75) * s0 - (vw - 24));
       p0 = { x: left + PC.x * s0, y: top + PC.y * s0 };
       hF = Math.min(vh * 0.84, 780);
       p1 = { x: vw * (vw > 1200 ? 0.66 : 0.68), y: vh * 0.52 };
@@ -183,7 +187,7 @@ const WAITLIST_URL = "https://form.typeform.com/to/NHy8tqxy";
     const s = Math.exp(mix(Math.log(s0), Math.log(s1), z));
     const cx = mix(p0.x, p1.x, z), cy = mix(p0.y, p1.y, z);
     comp.style.transform = `translate3d(${cx - PC.x * s}px, ${cy - PC.y * s}px, 0) scale(${s})`;
-    holder.style.transform = `scale(${R0}) rotate(${mix(TILT, 0, z)}deg)`;
+    holder.style.transform = `rotate(${mix(TILT, 0, z)}deg) scale(${mix(RX0, R0, z)}, ${R0})`;
     phone.style.opacity = prog(z, 0.03, 0.18);   // the photo's own phone shows until the zoom begins
 
     const fadeScene = 1 - prog(z, 0.55, 0.92);

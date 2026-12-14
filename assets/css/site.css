@@ -93,11 +93,11 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 }
 
 .comp {
-  position: absolute; left: 0; top: 0; width: 1374px; height: 1145px;
+  position: absolute; left: 0; top: 0; width: 1440px; height: 1236px;
   transform-origin: 0 0;
 }
 .photo {
-  position: absolute; left: 0; top: 0; width: 1374px; height: 1145px; max-width: none;
+  position: absolute; left: 0; top: 0; width: 1440px; height: 1236px; max-width: none;
   -webkit-mask-image: radial-gradient(62% 64% at 56% 46%, #000 52%, transparent 100%);
   mask-image: radial-gradient(62% 64% at 56% 46%, #000 52%, transparent 100%);
 }
@@ -108,7 +108,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 
 .holder {
   position: absolute; width: 417px; height: 876px;
-  left: 742.5px; top: -94px;                /* centre at (951, 344): the phone in the photo */
+  left: 796.5px; top: -80px;                /* centre at (1005, 358): the phone in the photo */
   transform-origin: 50% 50%;
 }
 
