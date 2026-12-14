@@ -137,10 +137,10 @@ const WAITLIST_URL = "https://form.typeform.com/to/NHy8tqxy";
   /* ─── geometry ──────────────────────────────────────────────────────── */
   const PHONE_H = 876, PHONE_W = 417;
   const PHOTO = { w: 1440, h: 1236 };    // hero photo, in its own pixels
-  const R0 = 261 / PHONE_H;              // the phone in the photo is ~261px tall
-  const RX0 = 116 / PHONE_W;             // ...and ~116px wide (seen slightly side-on)
-  const PC = { x: 1005, y: 358 };        // ...and centred here
-  const TILT = 1.7;                      // ...and leans this many degrees clockwise
+  const R0 = 252 / PHONE_H;              // the phone in the photo is ~252px tall
+  const RX0 = 115.5 / PHONE_W;             // ...and ~116px wide (seen slightly side-on)
+  const PC = { x: 1005, y: 356 };        // ...and centred here
+  const TILT = 2.4;                      // ...and leans this many degrees clockwise
   let G = {};
 
   function layout() {

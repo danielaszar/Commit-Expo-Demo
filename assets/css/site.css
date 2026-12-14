@@ -108,7 +108,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 
 .holder {
   position: absolute; width: 417px; height: 876px;
-  left: 796.5px; top: -80px;                /* centre at (1005, 358): the phone in the photo */
+  left: 796.5px; top: -82px;                /* centre at (1005, 356): the phone in the photo */
   transform-origin: 50% 50%;
 }
 
